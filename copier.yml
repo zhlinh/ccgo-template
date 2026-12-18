@@ -61,6 +61,11 @@ cpy_project_ohos_dependencies:
     help: What is your project OHOS dependencies(e.g. @cyber/stdcomm:^0.0.7,@cyber/logcomm:^4.0.0) ?
     default: EMPTY
 
+cpy_project_kmp_dependencies:
+    type: str
+    help: What is your project KMP dependencies(e.g. com.ccgo.sample:sample-kmp:1.0.0,com.ccgo.lib:lib-kmp:2.0.0) ?
+    default: EMPTY
+
 cpy_git_base_host:
   type: str
   help: What is your git base host(e.g. github.com) ?

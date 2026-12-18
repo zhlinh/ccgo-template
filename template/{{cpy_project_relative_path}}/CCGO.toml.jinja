@@ -261,6 +261,25 @@ dependencies = []
 {% endif %}
 
 # ===================================================================
+# KMP Publish Configuration
+# ===================================================================
+# KMP Gradle plugin and `ccgo publish kmp` read coordinates and dependencies
+# from this section (single source of truth).
+[publish.kmp.maven]
+group_id = "{{ cpy_project_group_id }}"
+# artifact_id = "{{ cpy_project_name | lower }}-kmp"
+
+# KMP dependencies
+# Format: "group:artifact:version" (comma-separated), e.g. com.example:dep-kmp:1.0.0
+{% if cpy_project_kmp_dependencies is defined and cpy_project_kmp_dependencies and cpy_project_kmp_dependencies != "EMPTY" %}
+dependencies = [
+{% for dep in cpy_project_kmp_dependencies.split(',') %}{% if dep.strip() and ':' in dep.strip() %}{% set parts = dep.strip().split(':') %}    { group = "{{ parts[0] }}", artifact = "{{ parts[1] }}", version = "{{ parts[2] if parts|length > 2 else '1.0.0' }}" },
+{% endif %}{% endfor %}]
+{% else %}
+dependencies = []
+{% endif %}
+
+# ===================================================================
 # Dependencies (Optional)
 # ===================================================================
 # Similar to Cargo.toml, CCGO supports dependency management.

@@ -33,11 +33,11 @@ plugins {
 
 // ============================================================================
 // Configuration is handled by ccgo-gradle-plugins convention plugin.
-// Dependencies are read from CCGO.toml [publish.kmp].dependencies section.
+// Dependencies are read from the CCGO.toml [publish.kmp.maven] section.
 //
 // To add KMP dependencies, update CCGO.toml:
 //
-// [publish.kmp]
+// [publish.kmp.maven]
 // group_id = "{{cpy_project_group_id}}"
 // dependencies = [
 //     { group = "com.example", artifact = "dep-kmp", version = "1.0.0" },

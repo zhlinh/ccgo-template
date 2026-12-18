@@ -520,6 +520,21 @@ channel_desc = ""
 dependencies = []
 ```
 
+### [publish.kmp.maven]
+
+KMP Maven coordinates and dependencies. The CCGO Gradle KMP plugin and
+`ccgo publish kmp` read both from this section; `[variants.<name>.publish.kmp]`
+can override `group_id`, `name_id` and `dependencies` per flavor.
+
+```toml
+[publish.kmp.maven]
+group_id = "com.example"
+artifact_id = "mylib-kmp"  # optional, defaults to <project>-kmp
+dependencies = [
+    { group = "com.example", artifact = "dep-kmp", version = "1.0.0" },
+]
+```
+
 ## Future Enhancements
 
 Planned features for `CCGO.toml`:

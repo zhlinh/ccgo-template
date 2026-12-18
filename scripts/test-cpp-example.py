@@ -49,6 +49,7 @@ def main():
         "cpy_user_email": "example@example.com",
         "cpy_project_dependencies": "EMPTY",
         "cpy_project_ohos_dependencies": "EMPTY",
+        "cpy_project_kmp_dependencies": "EMPTY",
     }
     output = (
         nullcontext(args.output_dir.resolve())
