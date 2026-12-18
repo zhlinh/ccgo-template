@@ -162,11 +162,13 @@ group_id = "{{ cpy_project_group_id }}"
 # Channel description for artifact naming (e.g., "beta", "release", or empty string)
 channel_desc = ""
 
-# Maven dependencies to include in POM file
-# Format: { group = "com.example", artifact = "lib", version = "1.0.0" }
+# Maven dependencies to include in POM file.
+# Also drives the Gradle CCGO plugin's dependency list; keep this as the
+# single source of truth instead of duplicating coordinates in libs.versions.toml.
+# Format: "group:artifact:version"
 {% if cpy_project_dependencies and cpy_project_dependencies != "EMPTY" %}
 dependencies = [
-{% for dep in cpy_project_dependencies.split(',') %}{% if dep.strip() and ':' in dep.strip() %}{% set parts = dep.strip().split(':') %}    { group = "{{ parts[0] }}", artifact = "{{ parts[1] }}", version = "{{ parts[2] if parts|length > 2 else '1.0.0' }}" },
+{% for dep in cpy_project_dependencies.split(',') %}{% if dep.strip() and ':' in dep.strip() %}{% set parts = dep.strip().split(':') %}    "{{ parts[0] }}:{{ parts[1] }}:{{ parts[2] if parts|length > 2 else '1.0.0' }}",
 {% endif %}{% endfor %}]
 {% else %}
 dependencies = []
@@ -241,12 +243,22 @@ use_local_path = true
 # Use: ccgo publish ohos --ohpm official/local/private
 
 [publish.ohos.ohpm]
+# OHPM package name and dependencies are read from CCGO.toml by `ccgo build ohos`
+# / `ccgo publish ohos` and synced into ohos/main_ohos_sdk/oh-package.json5.
+name_id = "@{{ cpy_project_group_id.split('.')[-1] }}/{{ cpy_project_name | lower }}"
+
 # Registry type: official, private, or local
 registry = "official"
 
 # OHPM dependencies
-# Format: { name = "package-name", version = "1.0.0" }
+# Format: @scope/package:version (comma-separated), e.g. @cyber/stdcomm:^0.0.7
+{% if cpy_project_ohos_dependencies is defined and cpy_project_ohos_dependencies and cpy_project_ohos_dependencies != "EMPTY" %}
+dependencies = [
+{% for dep in cpy_project_ohos_dependencies.split(',') %}{% if dep.strip() and ':' in dep.strip() %}{% set parts = dep.strip().split(':') %}    { name = "{{ parts[0].strip() }}", version = "{{ parts[1].strip() if parts|length > 1 else '^1.0.0' }}" },
+{% endif %}{% endfor %}]
+{% else %}
 dependencies = []
+{% endif %}
 
 # ===================================================================
 # Dependencies (Optional)

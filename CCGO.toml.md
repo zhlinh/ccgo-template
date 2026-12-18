@@ -473,6 +473,7 @@ group_id = "com.example.mylib"
 channel_desc = ""
 
 # Maven dependencies to include in POM file (format: "groupId:artifactId:version")
+# This is also the single source for the Gradle CCGO plugin.
 dependencies = [
     "com.example:dependency1:1.0.0",
     "com.example:dependency2:2.0.0",
@@ -483,7 +484,22 @@ dependencies = [
 - `group_id` (required): Maven group ID for publishing (e.g., "com.example.project")
 - `artifact_id` (optional): Maven artifact ID, defaults to project name if not specified
 - `channel_desc` (optional): Channel description for artifact naming (e.g., "beta", "release", or empty string)
-- `dependencies` (optional): List of Maven dependencies to include in POM file
+- `dependencies` (optional): List of Maven dependencies; read by both the Gradle CCGO plugin and `ccgo publish android`
+
+### [publish.ohos.ohpm]
+
+OHOS package name and dependencies. `ccgo build ohos` / `ccgo publish ohos`
+sync them into `ohos/main_ohos_sdk/oh-package.json5` (preserving `file:` local
+native-library entries).
+
+```toml
+[publish.ohos.ohpm]
+name_id = "@example/mylib"
+registry = "official"
+dependencies = [
+    { name = "@example/stdcomm", version = "^0.0.7" },
+]
+```
 
 **Credential Priority (high to low):**
 1. Environment variables

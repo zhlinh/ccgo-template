@@ -8,7 +8,9 @@
   "repository": "{{cpy_git_repo_url | git_to_https}}",
   "author": "{{cpy_user_name}}",
   "license": "MIT",
-  "dependencies": {},
+  "dependencies": {
+{% if cpy_project_ohos_dependencies is defined %}{% for dep in cpy_project_ohos_dependencies.split(',') %}{% if dep.strip() and ':' in dep.strip() %}{% set parts = dep.strip().split(':') %}    "{{ parts[0].strip() }}": "{{ parts[1].strip() if parts|length > 1 else '^1.0.0' }}",
+{% endif %}{% endfor %}{% endif %}  },
   "main": "Index.js",
   "types": "Index.d.ets",
   "artifactType": "obfuscation",
